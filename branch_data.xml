@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Retail Branch (Sub-Company) under Mobile 2000 -->
+    <record id="company_mobile2000_branch_01" model="res.company">
+        <field name="name">Mobile 2000 - Retail Branch 01</field>
+        <field name="parent_id" ref="base.main_company"/>
+    </record>
+
+    <!-- Isolated Branch Cashier User (Restricted strictly to Mobile 2000 - Retail Branch 01) -->
+    <record id="user_mobile2000_br01_cashier" model="res.users">
+        <field name="name">BR01 Store Cashier</field>
+        <field name="login">cashier.br01@mobile2000.local</field>
+        <field name="company_id" ref="company_mobile2000_branch_01"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_mobile2000_branch_01')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('point_of_sale.group_pos_user'),
+            ref('stock.group_stock_user')
+        ])]"/>
+    </record>
+</odoo>

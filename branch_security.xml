@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Odoo's built-in multi-company record rules isolate warehouses, pickings,
+        POS configs, and journal entries by `company_ids` in the user's session.
+        Branch Manager is restricted strictly to Mobile 2000 - Retail Branch 01.
+    -->
+    <record id="user_mobile2000_br01_manager" model="res.users">
+        <field name="name">BR01 Store Manager</field>
+        <field name="login">manager.br01@mobile2000.local</field>
+        <field name="company_id" ref="company_mobile2000_branch_01"/>
+        <field name="company_ids" eval="[(6, 0, [ref('company_mobile2000_branch_01')])]"/>
+        <field name="groups_id" eval="[(6, 0, [
+            ref('point_of_sale.group_pos_manager'),
+            ref('stock.group_stock_manager'),
+            ref('purchase.group_purchase_user')
+        ])]"/>
+    </record>
+</odoo>
